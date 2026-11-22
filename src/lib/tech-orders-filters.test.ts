@@ -131,6 +131,37 @@ test("Service and date filters must match the same line; totals remain complete 
   );
   assert.equal(orderTotals(result[0]).sale, 12400);
 });
+test("Deep search indexes notes, dates, payment and line status while quick search stays focused", () => {
+  const noted = { ...order, notes: "Relance urgente client novembre" };
+  assert.equal(
+    filterTechOrders([noted], { ...emptyTechFilters, query: "relance" }, "2026-10-25").length,
+    1,
+  );
+  assert.equal(
+    filterTechOrders(
+      [noted],
+      { ...emptyTechFilters, deepSearch: true, query: "relance" },
+      "2026-10-25",
+    ).length,
+    1,
+  );
+  assert.equal(
+    filterTechOrders(
+      [noted],
+      { ...emptyTechFilters, deepSearch: true, query: "28/10/2026" },
+      "2026-10-25",
+    ).length,
+    0,
+  );
+  assert.equal(
+    filterTechOrders(
+      [noted],
+      { ...emptyTechFilters, deepSearch: true, query: "2026-10-28" },
+      "2026-10-25",
+    ).length,
+    1,
+  );
+});
 test("Existing-client choices preserve contact distinctions and create independent new sales", () => {
   const sameNameOtherContact = {
     ...order,

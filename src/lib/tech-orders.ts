@@ -251,6 +251,7 @@ export function techClients(orders: TechOrder[]) {
 }
 export type TechFilters = {
   query: string;
+  deepSearch: boolean;
   client: string;
   orderId: string;
   state: "" | TechState;
@@ -270,6 +271,7 @@ export type TechFilters = {
 };
 export const emptyTechFilters: TechFilters = {
   query: "",
+  deepSearch: false,
   client: "",
   orderId: "",
   state: "",
@@ -312,12 +314,11 @@ export function filterTechOrders(
           techOrderState(order, today, orders) !== filters.state)
       )
         return false;
+      const quickSearch = `${order.id} ${techOrderLabel(order)} ${order.client} ${order.facebookUrl} ${order.notes} ${order.lines.map((l) => `${l.name} ${l.invoiceRef}`).join(" ")}`;
+      const deepSearch = `${quickSearch} ${order.notes} ${order.paymentStatus || "à renseigner"} ${order.createdAt || ""} ${order.lines.map((l) => `${l.start} ${l.end} ${l.serviceId} ${l.invoiceRef} ${techLineStatus(l, today)}`).join(" ")}`;
       if (
         filters.query &&
-        !techMatchesSearch(
-          `${order.id} ${techOrderLabel(order)} ${order.client} ${order.facebookUrl} ${order.notes} ${order.lines.map((l) => `${l.name} ${l.invoiceRef}`).join(" ")}`,
-          filters.query,
-        )
+        !techMatchesSearch(filters.deepSearch ? deepSearch : quickSearch, filters.query)
       )
         return false;
       const dates = !!(filters.from || filters.to);

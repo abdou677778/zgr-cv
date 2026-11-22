@@ -1,4 +1,4 @@
-import { Filter, Search, X } from "lucide-react";
+import { Filter, Search, X, ScanSearch } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { TechSearchSelect } from "./tech-search-select";
@@ -36,6 +36,9 @@ export function TechOrderFilters({
     filters.orderId
       ? { label: `Commande : ${filters.orderId}`, reset: () => set("orderId", "") }
       : null,
+    filters.deepSearch
+      ? { label: "Recherche approfondie", reset: () => set("deepSearch", false) }
+      : null,
     filters.serviceId
       ? {
           label: `Service : ${services.find((service) => service.id === filters.serviceId)?.name || "sélectionné"}`,
@@ -61,7 +64,11 @@ export function TechOrderFilters({
             aria-label="Recherche rapide"
             value={filters.query}
             onChange={(event) => set("query", event.target.value)}
-            placeholder="Client, commande, service…"
+            placeholder={
+              filters.deepSearch
+                ? "Client, remarque, date, paiement…"
+                : "Client, commande, service…"
+            }
             className="pl-9 pr-9"
           />
           {!!filters.query && (
@@ -90,6 +97,22 @@ export function TechOrderFilters({
           </summary>
           <div className="mt-2 space-y-3 rounded-xl border bg-slate-50 p-3">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <label className="flex min-h-10 items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 text-xs font-semibold text-indigo-900 sm:col-span-2 lg:col-span-4">
+                <input
+                  type="checkbox"
+                  checked={filters.deepSearch}
+                  onChange={(event) => set("deepSearch", event.target.checked)}
+                  className="h-4 w-4 accent-indigo-600"
+                />
+                <ScanSearch aria-hidden="true" className="h-4 w-4 shrink-0" />
+                <span>
+                  Recherche approfondie
+                  <span className="ml-1 font-normal text-slate-600">
+                    — inclut les remarques, dates, états, paiements, références et identifiants de
+                    service
+                  </span>
+                </span>
+              </label>
               <label className={fieldClass}>
                 Client
                 <TechSearchSelect
@@ -197,8 +220,9 @@ export function TechOrderFilters({
               </Button>
             </div>
             <p className="text-xs text-slate-500">
-              L’état se choisit dans les cartes Tous / Actifs / Expire sous 3 jours / Inactifs en
-              haut. Les filtres s’appliquent immédiatement.
+              La recherche rapide couvre l’identité et le service. Activez la recherche approfondie
+              pour retrouver une information saisie dans la remarque ; les filtres s’appliquent
+              immédiatement.
             </p>
           </div>
         </details>
@@ -217,7 +241,11 @@ export function TechOrderFilters({
           </button>
         ))}
         <span className="text-slate-500">Tri : {techSortLabels[filters.sort]}</span>
-        {(chips.length > 0 || filters.query || filters.state || filters.sort !== "recent") && (
+        {(chips.length > 0 ||
+          filters.query ||
+          filters.deepSearch ||
+          filters.state ||
+          filters.sort !== "recent") && (
           <button
             type="button"
             className="px-1 py-1 font-semibold text-indigo-700"

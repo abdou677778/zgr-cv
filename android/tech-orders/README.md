@@ -1,9 +1,30 @@
-# ZGR Tech Orders Android 1.0.4 — 9 décembre 2026
+# ZGR Tech Orders Android 1.0.5 — 9 décembre 2026
+
+Version actuelle : APK 1.0.5, versionCode 6, même clé de signature. Aucun
+bouton de diagnostic, test réseau natif ou permission ACCESS_NETWORK_STATE.
+La permission Internet et les écrans d’erreur/réessai sont conservés.
+
+Le parcours web `?workspace=tech-orders` sélectionne une entrée légère avant
+d’importer l’éditeur CV. Lecture du registre et module d’interface démarrent
+en parallèle pour une session administrateur ; les GET simultanés partagent
+une seule requête. Cache RAM privé uniquement, aucune persistance financière
+ajoutée dans le téléphone. Les temps réseau restent dépendants de la connexion.
+
+Mesure compilée : démarrage JS initial 230 815 octets contre environ 1,36 Mo
+avant séparation. Parcours Tech connecté complet (dépendances statiques comprises)
+environ 539 Ko / 172 Ko gzip. Ce chiffre n’est pas un temps mesuré sur Samsung.
+`npm run check:bundle` et `npm run check:tech-startup` vérifient les budgets.
+
+Validation : 228 tests unitaires, TypeScript, lint ciblé, compilation PWA et
+signature APK. Les écrans de connexion Tech et CV ont été ouverts dans le
+navigateur intégré sur le build final. Le test natif sur M31 reste à effectuer.
+
+## Historique 1.0.4 (diagnostic retiré en 1.0.5)
 
 Sources natives versionnées, aucune clé ni donnée client. Le build utilise les
 ressources et la clé existantes sous `output/android-tech-orders/` (ignoré).
 `./android/tech-orders/build.ps1` compile et signe sans créer une nouvelle clé.
-APK de test : `output/android-tech-orders/ZGR-Tech-Orders-1.0.4-test.apk`.
+APK actuel : `output/android-tech-orders/ZGR-Tech-Orders-1.0.5-test.apk`.
 
 ## Réseau et reprise
 

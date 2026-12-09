@@ -9,13 +9,13 @@ public final class ConnectionPolicy {
             case -8: return "Le serveur ne répond pas assez vite sur ce réseau. Réessayez ; une réinstallation ne corrige pas un délai réseau.";
             case -7: return "La connexion a été interrompue. Vérifiez la stabilité du Wi-Fi ou des données mobiles puis réessayez.";
             case -11: return "La connexion HTTPS sécurisée a échoué. Vérifiez la date et l’heure du téléphone et essayez un autre réseau. La vérification du certificat reste active.";
-            default: return "Le chargement n’a pas abouti (code réseau " + code + "). Lancez le diagnostic pour vérifier l’accès au serveur.";
+            default: return "Le chargement n’a pas abouti (code réseau " + code + "). Vérifiez Internet et réessayez.";
         }
     }
     public static String http(int status) {
-        if(status==403) return "Accès refusé par le serveur (HTTP 403). Un filtrage ou une vérification d’accès peut être en cause. Ne réinstallez pas l’application : lancez le diagnostic et comparez les réseaux.";
+        if(status==403) return "Accès refusé par le serveur (HTTP 403). Vérifiez votre accès ou réessayez sur un autre réseau.";
         if(status>=500) return "Serveur temporairement indisponible (HTTP " + status + "). Réessayez plus tard.";
-        return "Réponse du serveur : HTTP " + status + ". Lancez le diagnostic.";
+        return "Réponse du serveur : HTTP " + status + ". Réessayez dans quelques instants.";
     }
     public static String advice(boolean active, boolean portal, boolean validated) {
         if(!active) return "Aucun réseau actif. Activez le Wi-Fi ou les données mobiles.";

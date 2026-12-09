@@ -21,7 +21,7 @@ $taskClasses=@(Get-ChildItem -LiteralPath (Join-Path $taskBuild 'classes') -Recu
 Invoke-Checked $taskJava (@('-cp',(Join-Path $taskTools 'lib/d8.jar'),'com.android.tools.r8.D8','--lib',$taskAndroidJar,'--min-api','26','--output',(Join-Path $taskBuild 'dex'))+$taskClasses)
 Invoke-Checked (Join-Path $Jdk 'bin/jar.exe') @('uf',(Join-Path $taskBuild 'unsigned.apk'),'-C',(Join-Path $taskBuild 'dex'),'classes.dex')
 Invoke-Checked (Join-Path $taskTools 'zipalign.exe') @('-f','-p','4',(Join-Path $taskBuild 'unsigned.apk'),(Join-Path $taskBuild 'aligned.apk'))
-$taskApk=Join-Path $taskRoot 'ZGR-Tech-Orders-1.0.4-test.apk'
+$taskApk=Join-Path $taskRoot 'ZGR-Tech-Orders-1.0.5-test.apk'
 Invoke-Checked $taskJava @('-jar',(Join-Path $taskTools 'lib/apksigner.jar'),'sign','--ks',$taskKey,'--ks-key-alias','androiddebugkey','--ks-pass','pass:android','--key-pass','pass:android','--out',$taskApk,(Join-Path $taskBuild 'aligned.apk'))
 Invoke-Checked $taskJava @('-jar',(Join-Path $taskTools 'lib/apksigner.jar'),'verify','--verbose',$taskApk)
 Invoke-Checked (Join-Path $taskTools 'aapt2.exe') @('dump','badging',$taskApk)

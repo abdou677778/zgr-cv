@@ -20,6 +20,7 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { authenticatedFetch, getAdminSession } from "@/lib/auth-client";
 import { techDashboardMemory } from "@/lib/tech-dashboard-memory";
+import { loadTechDashboard } from "@/lib/tech-dashboard-loader";
 import { SOFTWARE_ICON_CATALOG } from "@/data/software-icon-catalog";
 import { loadTechSoftwareLogos } from "@/lib/shared-software-logos";
 import { techLogoSource, type TechLogo } from "@/lib/tech-order-logos";
@@ -290,7 +291,7 @@ export function TechOrdersWorkspace({
     setStale(true);
     setMessage("");
     try {
-      const data = await cloudJson("/api/tech-orders");
+      const data = await loadTechDashboard();
       setServices(data.services);
       setOrders(data.orders);
       setLogos(data.logos || {});
@@ -1071,13 +1072,24 @@ export function TechOrdersWorkspace({
             </DialogPrimitive.Portal>
           )}
         </DialogPrimitive.Root>
-        <TechStatusTiles
-          counts={stateCounts}
-          total={clients.length}
-          unit="clients"
-          selected={filters.state}
-          onSelect={(state) => setFilters((current) => ({ ...current, state }))}
-        />
+        {!loaded && (
+          <div
+            role="status"
+            className="flex items-center gap-3 rounded-xl border border-indigo-100 bg-white p-4 text-sm text-indigo-800"
+          >
+            <RefreshCw aria-hidden="true" className="h-4 w-4 animate-spin" />
+            <span>Chargement sécurisé de vos ventes…</span>
+          </div>
+        )}
+        {loaded && (
+          <TechStatusTiles
+            counts={stateCounts}
+            total={clients.length}
+            unit="clients"
+            selected={filters.state}
+            onSelect={(state) => setFilters((current) => ({ ...current, state }))}
+          />
+        )}
         {loaded && stale && (
           <p role="status" className="text-xs text-slate-500">
             {refreshing
@@ -1707,8 +1719,7 @@ export function TechOrdersWorkspace({
           )}
           <div className="flex flex-wrap gap-x-4 gap-y-1 border-t pt-2 text-xs">
             <span>
-              {filtered.length} vente(s) sur {orders.length} · {techClients(filtered).length}{" "}
-              client(s)
+              {filtered.length} vente(s) sur {orders.length} · {groups.length} client(s)
             </span>
             <span>
               Ventes <strong>{money(totals.sale)}</strong>

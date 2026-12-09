@@ -22,6 +22,7 @@
     "test:e2e": "playwright test",
     "test:e2e:auth:browsers": "playwright test --config playwright.auth.config.ts",
     "check:bundle": "node scripts/check-bundle-size.mjs",
+    "check:tech-startup": "node scripts/check-tech-startup.mjs",
     "check:pwa": "node scripts/check-pwa.mjs",
     "update:noc": "node scripts/update-noc-data.mjs",
     "archive:scan": "node scripts/migrate-onedrive-archives.mjs scan",

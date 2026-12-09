@@ -18,6 +18,7 @@ export function TechRenewalMessage({
   onClose,
   onConfirmContact,
   busy,
+  initialLineIds,
 }: {
   order: TechOrder;
   orders: TechOrder[];
@@ -25,9 +26,14 @@ export function TechRenewalMessage({
   onClose: () => void;
   onConfirmContact: (ids: string[], contacted: boolean) => Promise<void>;
   busy: boolean;
+  initialLineIds?: string[];
 }) {
   const [gender, setGender] = useState<MessageGender>("neutral");
-  const [ids, setIds] = useState(() => defaultMessageLines(order, today));
+  const [ids, setIds] = useState(() =>
+    initialLineIds
+      ? order.lines.filter((line) => initialLineIds.includes(line.id)).map((line) => line.id)
+      : defaultMessageLines(order, today),
+  );
   const [custom, setCustom] = useState<string>();
   const [status, setStatus] = useState("");
   const area = useRef<HTMLTextAreaElement>(null);

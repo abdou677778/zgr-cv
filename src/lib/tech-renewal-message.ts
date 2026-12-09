@@ -36,6 +36,7 @@ export function buildTechRenewalMessage(
         : "للتجديد ومواصلة الاستفادة من الخدمة، الرد بكلمة «نجدد» يكفي باش نبعثولك التفاصيل والعروض المتوفرة ✅";
   return [
     `سلام ${clean(order.client)} 👋`,
+    ...(lines.some((line) => today >= line.end) ? ["حان موعد تجديد الاشتراك الخاص بك."] : []),
     details.join("\n"),
     offer,
     "شكراً على ثقتك في ZGR Tech 🤝",

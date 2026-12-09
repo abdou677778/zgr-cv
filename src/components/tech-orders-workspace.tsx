@@ -261,13 +261,15 @@ export function TechOrdersWorkspace({
   const deferredFilters = useDeferredValue(filters);
   const [catalogQuery, setCatalogQuery] = useState("");
   const [messageOrderId, setMessageOrderId] = useState<string>();
+  const [messageLineIds, setMessageLineIds] = useState<string[]>();
   const messageOrder = orders.find((item) => item.id === messageOrderId);
   const messageReturnFocus = useRef<HTMLElement | null>(null);
   const messageOpening = useRef(false);
-  const openRenewalMessage = (item: TechOrder, trigger: HTMLElement | null) => {
+  const openRenewalMessage = (item: TechOrder, trigger: HTMLElement | null, lineIds?: string[]) => {
     messageReturnFocus.current = trigger;
     messageOpening.current = true;
     setMessageOrderId(item.id);
+    setMessageLineIds(lineIds);
   };
   const hasDraft = !!(order || service || financeDirty || renewSource);
   useEffect(() => {
@@ -1054,6 +1056,7 @@ export function TechOrdersWorkspace({
                   <TechRenewalMessage
                     key={messageOrder.id}
                     order={messageOrder}
+                    initialLineIds={messageLineIds}
                     onConfirmContact={confirmRenewalContact}
                     busy={busy}
                     orders={orders}
@@ -1735,8 +1738,8 @@ export function TechOrdersWorkspace({
                 logo={(id) => (
                   <Logo service={services.find((s) => s.id === id)} override={logos[id]} />
                 )}
-                onContact={(record) =>
-                  openRenewalMessage(record, document.activeElement as HTMLElement | null)
+                onContact={(record, lineIds) =>
+                  openRenewalMessage(record, document.activeElement as HTMLElement | null, lineIds)
                 }
                 menu={orderMenu(group.latest, "mobile", group.orders)}
               />
@@ -1803,8 +1806,12 @@ export function TechOrdersWorkspace({
                     logo={(id) => (
                       <Logo service={services.find((s) => s.id === id)} override={logos[id]} />
                     )}
-                    onContact={(record) =>
-                      openRenewalMessage(record, document.activeElement as HTMLElement | null)
+                    onContact={(record, lineIds) =>
+                      openRenewalMessage(
+                        record,
+                        document.activeElement as HTMLElement | null,
+                        lineIds,
+                      )
                     }
                     menu={orderMenu(group.latest, "desktop", group.orders)}
                   />

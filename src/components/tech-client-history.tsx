@@ -11,6 +11,7 @@ import { TechPaymentButtons } from "./tech-payment-buttons";
 import { primaryTechPeriod } from "@/lib/tech-visible-period";
 import type { TechOrder } from "@/lib/tech-orders";
 import { TechSpreadsheetClient } from "./tech-spreadsheet-client";
+import { TechClientContactAction } from "./tech-client-contact-action";
 
 export function TechClientHistory(props: Parameters<typeof TechMobileClientHistory>[0]) {
   return props.mobile ? (
@@ -36,7 +37,7 @@ function TechMobileClientHistory({
   logo: (id: string) => ReactNode;
   menu: ReactNode;
   mobile?: boolean;
-  onContact: (order: TechOrder) => void;
+  onContact: (order: TechOrder, lineIds?: string[]) => void;
   paymentDisabled?: boolean;
   onPaymentChange?: (order: TechOrder, status: NonNullable<TechOrder["paymentStatus"]>) => void;
   rowIndex?: number;
@@ -163,6 +164,7 @@ function TechMobileClientHistory({
           {service.periods
             .filter(
               ({ line }) =>
+                group.state !== "inactive" &&
                 techLineStatus(line, today) === "Expiré" &&
                 !service.periods.some((p) => p.line.start > line.start && p.line.start <= today),
             )
@@ -295,6 +297,12 @@ function TechMobileClientHistory({
             {menu}
           </div>
         </div>
+        <TechClientContactAction
+          group={group}
+          today={today}
+          onContact={onContact}
+          disabled={paymentDisabled}
+        />
         {history}
         {payment}
         {totals}

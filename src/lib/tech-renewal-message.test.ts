@@ -46,6 +46,7 @@ test("Renewal drafts address the explicit gender and never infer it from the nam
   assert.match(female, /حابة تجدّدي/);
   assert.match(female, /ابعثيلنا/);
   assert.match(female, /CLIENT FICTIF/);
+  assert.match(female, /حان موعد تجديد الاشتراك الخاص بك/);
   assert.match(buildTechRenewalMessage(order, ["expired"], "male", "2026-10-25"), /حاب تجدّد/);
   const neutral = buildTechRenewalMessage(
     { ...order, client: "أمينة" },
@@ -67,6 +68,7 @@ test("Messages distinguish expired, active and future subscriptions with their r
   );
   const active = buildTechRenewalMessage(order, ["active"], "neutral", "2026-10-25");
   assert.match(active, /راه ساري ويكمل/);
+  assert.doesNotMatch(active, /حان موعد/);
   assert.ok(!active.includes("ChatGPT"));
   assert.match(
     buildTechRenewalMessage(order, ["active"], "neutral", "2026-09-25"),

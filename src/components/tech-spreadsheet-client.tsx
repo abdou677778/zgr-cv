@@ -6,7 +6,7 @@ import { formatTechMoney as money, formatTechDeadline as date } from "@/lib/tech
 import { primaryTechPeriod } from "@/lib/tech-visible-period";
 import { TechOrderClientLink, TechOrderNote, TechOrderNoteButton } from "./tech-order-details";
 import { TechPaymentButtons } from "./tech-payment-buttons";
-import { TechContactBadge } from "./tech-contact-badge";
+import { TechClientContactAction } from "./tech-client-contact-action";
 import { TechDuplicateNotice } from "./tech-compact-service-history";
 
 function State({ state }: { state: ReturnType<typeof techLineStatus> }) {
@@ -44,7 +44,7 @@ export function TechSpreadsheetClient({
   logo: (id: string) => ReactNode;
   menu: ReactNode;
   rowIndex?: number;
-  onContact: (order: TechOrder) => void;
+  onContact: (order: TechOrder, lineIds?: string[]) => void;
   paymentDisabled?: boolean;
   onPaymentChange?: (order: TechOrder, status: NonNullable<TechOrder["paymentStatus"]>) => void;
 }) {
@@ -123,6 +123,12 @@ export function TechSpreadsheetClient({
                       <TechDuplicateNotice />
                     </div>
                   )}
+                  <TechClientContactAction
+                    group={group}
+                    today={today}
+                    onContact={onContact}
+                    disabled={paymentDisabled}
+                  />
                 </td>
               )}
               <td className={`${cell} min-w-[190px]`}>
@@ -168,9 +174,6 @@ export function TechSpreadsheetClient({
               </td>
               <td className={`${cell} whitespace-nowrap`}>
                 <State state={techLineStatus(primary.line, today)} />
-                {techLineStatus(primary.line, today) === "Expiré" && (
-                  <TechContactBadge line={primary.line} onClick={() => onContact(primary.order)} />
-                )}
               </td>
               <td className={`${cell} min-w-[180px]`}>
                 <span className="mb-1 block text-[10px] text-slate-500">

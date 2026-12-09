@@ -12,8 +12,9 @@ export class AppStartupBoundary extends Component<{ children: ReactNode }, { fai
       <main className="mx-auto max-w-md space-y-4 p-6 pt-16 font-sans text-slate-800">
         <h1 className="text-xl font-bold text-indigo-700">ZGR — démarrage interrompu</h1>
         <p>
-          L’application n’a pas pu s’afficher. Réessayez avec Internet actif. Sur Android, vérifiez
-          les mises à jour de WebView et Chrome dans le Play Store.
+          L’application n’a pas pu s’afficher. Réessayez avec Internet actif. Si le problème
+          apparaît uniquement en Wi-Fi, comparez sur un autre réseau. Cette erreur ne suffit pas à
+          conclure qu’une mise à jour WebView est nécessaire.
         </p>
         <button
           type="button"

@@ -58,8 +58,20 @@ test("A failed module or stalled startup offers recovery instead of an empty roo
     const app = startup();
     app.events[event]({ target: { tagName: "SCRIPT" } });
     assert.equal(app.retry.hidden, false);
-    assert.match(app.message.textContent, /WebView/);
+    assert.match(
+      app.message.textContent,
+      event === "timeout" ? /chargement prend plus de temps/ : /fichier/,
+    );
   }
+});
+test("Offline and slow startup give network guidance without blaming WebView", () => {
+  const app = startup();
+  app.events.offline();
+  assert.match(app.message.textContent, /Connexion Internet absente/);
+  assert.doesNotMatch(app.message.textContent, /WebView/);
+  app.events.timeout();
+  assert.match(app.message.textContent, /patienter/);
+  assert.equal(app.destination(), ""); // No automatic reload discards a draft.
 });
 test("Recovery never replaces a mounted app, even after unrelated runtime errors", () => {
   const app = startup();
